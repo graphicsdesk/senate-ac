@@ -7,12 +7,326 @@
       "root": "./src/partials",
       "locals": {
         "top": [],
-        "body": [],
+        "body": [
+          {
+            "type": "text",
+            "value": "A year ago, Columbia <a href=\"https://www.columbiaspectator.com/news/2025/04/18/columbia-to-conduct-review-of-university-senate-amid-shared-governance-concerns/\">announced</a> that it would conduct a review of the University Senate. Amid concerns over shared governance at the University, the backlash was <a href=\"https://www.columbiaspectator.com/news/2025/04/23/shared-governance-is-under-threat-student-senators-release-statement-scrutinizing-shipmans-impending-review-of-university-senate/\">immediate</a>."
+          },
+          {
+            "type": "text",
+            "value": "Since then, the review has loomed large over recent senate plenaries, as the University kept the report’s release date in the dark with progress updates coming only from Jeanine D’Armiento, chair of the University Senate executive committee, in <a href=\"https://www.columbiaspectator.com/news/2026/02/11/columbia-completed-its-review-of-the-university-senate-but-the-senate-has-not-received-the-final-report/\">February</a> and <a href=\"https://www.columbiaspectator.com/news/2026/04/06/in-fear-of-the-reaction-jeanine-darmiento-says-only-she-and-senate-vice-chair-have-seen-long-awaited-university-senate-review/\">March</a>."
+          },
+          {
+            "type": "text",
+            "value": "As the seven-member review committee drafted what would become a 24-page report, they ventured to remodel a body that has recently undergone continual stress tests ranging from on-campus <a href=\"https://www.columbiaspectator.com/news/2025/05/07/pro-palestinian-protesters-and-public-safety-officers-clash-at-emergency-rally-in-butler-library/\">protests</a> to persistent <a href=\"https://www.columbiaspectator.com/news/2025/07/23/columbia-will-pay-220-million-in-deal-with-trump-administration-to-resume-federal-funding/\">scrutiny</a> from the federal government."
+          },
+          {
+            "type": "text",
+            "value": "The report’s <a href=\"https://www.columbiaspectator.com/news/2026/04/23/columbia-releases-long-awaited-report-on-university-senate-review/\">release</a> on April 23 caps off the latest power struggle between the administration and the senate."
+          },
+          {
+            "type": "text",
+            "value": "The review’s 15 recommendations center on reforming relationships between the senate, administrators, trustees, and their constituents. The review also calls for the creation of three task forces to review the University Senate’s committee structure, seat apportionment, and duties and powers."
+          },
+          {
+            "type": "text",
+            "value": "While these recommendations are not binding, the review continuously notes that they can be implemented by the senate through by-law amendments or by the trustees through statute revisions."
+          },
+          {
+            "type": "text",
+            "value": "The report pulls from interviews with former senators and a self-conducted constituent survey sent to around 58,000 members of the Columbia community, including students, faculty, and staff. Its intent was to draw conclusions about the community’s consensus and knowledge of the senate, but only 4 percent of eligible constituents—a little over 2,000 people—responded."
+          },
+          {
+            "type": "graphic",
+            "value": {
+              "asset": "appendixi.html"
+            }
+          },
+          {
+            "type": "text",
+            "value": "Student affairs committee co-chair Matthew Beck, a third-year doctoral candidate in engineering, and vice chair Helen Han Wei Luo, a fourth-year doctoral candidate in philosophy, raised concerns over the review in interviews with Spectator, arguing that many recommendations would continue sidelining student leadership from faculty leadership."
+          },
+          {
+            "type": "text",
+            "value": "A University spokesperson did not respond to multiple requests for comment from Spectator about concerns over the senate review."
+          },
+          {
+            "type": "text",
+            "value": "Beck raised questions as to why the University is “in a rush” to implement the changes and criticized the fact that the review’s release occurred near the end of the school year, when many constituents are not on campus."
+          },
+          {
+            "type": "text",
+            "value": "The 47-page report paints a picture of a “static” University Senate needing a jumpstart to reengage with a community unfamiliar with its functions and leaves unanswered questions pertaining to ongoing oversight of the senate’s duties and powers."
+          },
+          {
+            "type": "text",
+            "value": "Here are the key takeaways from the report."
+          },
+          {
+            "type": "text",
+            "value": "<b>Improving intra-University relations</b>"
+          },
+          {
+            "type": "text",
+            "value": "The first three recommendations focus on mending relationships between the senate, board of trustees, and University administration by calling the president to “make a committed effort” to preside over monthly senate meetings."
+          },
+          {
+            "type": "text",
+            "value": "However, the report acknowledges that it is “no longer realistic” to expect presidents to fully pay attention to the “business of the Senate,” noting that “presidents will inevitably miss some plenary sessions.”"
+          },
+          {
+            "type": "text",
+            "value": "The report also calls for a formalized liaison position in which a senior administrator, serving as a senator, would enhance communication between the senate, its committees, and the administration. That liaison would also serve on the senate executive committee—which manages the senate’s agenda and regulates all other senate committees—giving them the ability to aid in the selection of University professors, presidents, provosts, and trustees."
+          },
+          {
+            "type": "text",
+            "value": "Beck, who serves on the executive committee, told Spectator his major concern was that the University would “enter into a culture” where the president and provost no longer go to plenaries."
+          },
+          {
+            "type": "text",
+            "value": "The attendance of University presidents at senate meetings declined as the tenure of former University President Lee Bollinger, Law ’71, came to a close. Presidential attendance rates at senate plenaries dropped from 75 percent in 2016 to 25 percent in 2023."
+          },
+          {
+            "type": "text",
+            "value": "Presidential attendance remained low under former University President Minouche Shafik, but it eventually rebounded back to 82 percent in the 2024-25 academic year under former interim University President Katrina Armstrong and acting University President Claire Shipman, CC ’86, SIPA ’94."
+          },
+          {
+            "type": "graphic",
+            "value": {
+              "asset": "appendixm.html"
+            }
+          },
+          {
+            "type": "text",
+            "value": "Despite their frequent attendance, the report notes that Armstrong and Shipman have not formally “presided” over plenaries as the primary leader of all discussions. The review points out that the University statutes name the University president as the senate’s presiding officer."
+          },
+          {
+            "type": "text",
+            "value": "Joseph Slaughter, University senator and associate professor of English and Comparative Literature, raised concerns over the fact that the liaison could serve as an ex-officio on committees, describing it as an “overreach.”"
+          },
+          {
+            "type": "text",
+            "value": "He cited potential surveillance and confidentiality issues that might limit productive discussions, particularly in committees discussing sensitive issues or administrative criticisms."
+          },
+          {
+            "type": "text",
+            "value": "“You need people to be able to speak their minds in those rooms and about how they view the problem, and you’re not going to get a robust, serious debate if you’re being surveilled by senior administration,” Slaughter said."
+          },
+          {
+            "type": "text",
+            "value": "A University spokesperson did not respond to multiple requests for comment on concerns of overreach and surveillance."
+          },
+          {
+            "type": "text",
+            "value": "The report also calls for the senate executive committee to invite trustees or senior administrators to its meetings and for increased mutual connection, such as through trustees inviting executive committee members to “a social event during a Board meeting” in a “less formal setting.”"
+          },
+          {
+            "type": "text",
+            "value": "Slaughter noted that while social events are helpful, the senate and trustees also need “more substantive, communicative engagement.”"
+          },
+          {
+            "type": "text",
+            "value": "“If Senate meetings, committee meetings, are to be open in those ways to the scrutiny of the senior administration and the trustees, then I certainly think that senior administration meetings and trustee meetings should be open to senators or the senate executive committee or to the community at large,” Slaughter said."
+          },
+          {
+            "type": "text",
+            "value": "Alongside the main report, board of trustees co-chairs Jeh Johnson, Law ’82, and David Greenwald, Law ’83, <a href=\"https://www.columbiaspectator.com/news/2026/04/24/following-calls-for-reform-from-students-and-faculty-board-of-trustees-unveils-internal-changes-alongside-university-senate-review/\">unveiled</a> four recommended reforms for the board of trustees, which included efforts to diversify the composition of the board, particularly by including members with greater expertise in higher education."
+          },
+          {
+            "type": "text",
+            "value": "Both Beck and Slaughter noted that increased communication between senators and trustees was necessary."
+          },
+          {
+            "type": "text",
+            "value": "A January 2025 Columbia College Student Council <a href=\"https://www.columbiaspectator.com/news/2025/02/05/ccsc-calls-for-appointment-of-students-to-columbias-board-of-trustees/\">resolution</a>, as well as its <a href=\"https://www.columbiaspectator.com/news/2025/04/16/ccsc-adds-referendum-on-university-governance-to-spring-2025-ballot/\">spring 2025</a> and <a href=\"https://www.columbiaspectator.com/news/2026/04/28/board-of-trustees-expected-to-release-conflict-of-interest-policy-university-spokesperson-says-after-columbia-college-referendum/\">spring 2026</a> nonbinding referendums, posited whether students should be added to the board of trustees. In both referendums, students voted heavily in favor."
+          },
+          {
+            "type": "text",
+            "value": "In documenting the rise of the University’s increasingly polarized climate, the review describes the <a href=\"https://senate.columbia.edu/content/sundial-report\">Sundial</a> and <a href=\"https://web.archive.org/web/20250509111410/https://standcolumbia.org/wp-content/uploads/sunlight/The-Sunlight-Report-20250430-vF.pdf\">Sunlight</a> reports, two competing compilations documenting protests at Columbia during the 2023-24 academic year. The Sundial report was released first, in <a href=\"https://www.columbiaspectator.com/news/2025/04/07/university-senate-report-finds-university-actions-over-past-year-eroded-shared-governance-academic-freedom/\">March 2025</a>, and was authored by unnamed members of the University Senate. Other senators subsequently <a href=\"https://www.columbiaspectator.com/news/2025/04/20/university-senators-accuse-sundial-report-of-bias-secrecy/\">accused</a> the Sundial authors of bias, factual errors, and a lack of transparency. In response, a group including senators, former senators, and faculty released the retaliatory Sunlight report in April 2025."
+          },
+          {
+            "type": "text",
+            "value": "One of the coauthors of the Sunlight report, Andrew Marks, chair of the physiology and cellular biophysics department, also authored the senate review alongside law professor and chair Thomas Merrill, two emeritus trustees, and three other tenured faculty members."
+          },
+          {
+            "type": "text",
+            "value": "<b>Revitalizing a stagnant senate</b>"
+          },
+          {
+            "type": "text",
+            "value": "The bulk of the report encompasses recommendations to invigorate the senate."
+          },
+          {
+            "type": "text",
+            "value": "The report notes that the senate’s committee structure has largely remained unchanged since its creation, thereby limiting the body’s capacity to effectively respond to “significant conflicts.”"
+          },
+          {
+            "type": "text",
+            "value": "To bolster senate engagement, the report calls for the implementation of 12-year senator term limits through six two-year terms, as opposed to the current standard of running for two-year terms without limits. At the same time, the report noted that it was “relatively uncommon” for peer institutions to have term limits for its senators."
+          },
+          {
+            "type": "text",
+            "value": "The report notes that 80 percent of senators have served for eight years or fewer, and only nine of 111 senators have served for more than 12 years. One of these senators is D’Armiento, who has <a href=\"https://www.columbiaspectator.com/news/2024/10/16/over-250-community-members-sign-a-petition-expressing-concern-over-possible-reelection-of-university-senate-chair/\">received</a> pushback over the length of her seven-year tenure as chair of the executive committee."
+          },
+          {
+            "type": "text",
+            "value": "<i>[Read more: </i><a href=\"https://www.columbiaspectator.com/news/2025/04/09/senate-executive-committee-chair-jeanine-darmiento-allowed-to-run-for-reelection/\"><i>Senate executive committee chair Jeanine D’Armiento allowed to run for reelection</i></a><i>]</i>"
+          },
+          {
+            "type": "text",
+            "value": "Term limits have only been adopted for the chair and vice chair of the executive committee, who can serve for three two-year terms. The senate is also considering adopting term limits for all committee chairs."
+          },
+          {
+            "type": "text",
+            "value": "The report acknowledged that term limits for all senators is “controversial” and noted that, “perhaps unsurprisingly, the Senate Executive Committee does not appear to be enthusiastic about adopting more general term limits at this time.”"
+          },
+          {
+            "type": "text",
+            "value": "The report also recommends that senators further engage with their constituents, arguing that the “central finding” of their survey was that most people eligible to vote were “not familiar with the senate or its functions.” It notes that current senator efforts to issue town halls and primers were helpful but not sufficient."
+          },
+          {
+            "type": "text",
+            "value": "Another recommendation sought to consider senator compensation “as a means of stimulating interest in running for election and contributing meaningfully to committee work.” Suggested compensation methods would include release from some teaching obligations, additional credit toward the teaching requirement to obtain research leaves, or salary supplements, though the report does not specify an amount."
+          },
+          {
+            "type": "text",
+            "value": "Luo raised concerns about another of the report’s recommendations: changing election times for nonstudent senators and holding “a single University-wide election” instead of individual school elections. She added that many of the recommendations may seem “reasonable and neutral on paper” to outside observers, “until you realize that the mechanism by which they’re supposed to happen is laced with a coercive mechanism.”"
+          },
+          {
+            "type": "text",
+            "value": "Luo mentioned how the potential for compensating senators could leave room for “under-the-table deals between administration and faculty,” while the proposal for centralized elections could “exacerbate corruption.”"
+          },
+          {
+            "type": "text",
+            "value": "“You have to have division of powers in a representative democracy,” Luo said. “You can’t have the party in power running the elections. That’s not appropriate.”"
+          },
+          {
+            "type": "text",
+            "value": "A University spokesperson did not respond to multiple requests for comment on criticisms that the potential for compensating senators or centralizing elections could increase corruption."
+          },
+          {
+            "type": "text",
+            "value": "The final list of recommendations aims to improve the senate’s performance, including increased standardization of senate self-evaluations, communications, and outreach methods, as well as clarifying the role of the executive committee."
+          },
+          {
+            "type": "text",
+            "value": "Another recommendation calls for explicit clarification of “best practices” for the senate, including the adoption of rules governing conflicts of interest for senators from speaking or voting in sessions with issues that impact them directly. These rules also include practices for media engagement."
+          },
+          {
+            "type": "text",
+            "value": "The report describes ways to reform plenary sessions, including requiring the submission of statements in advance of meetings rather than allowing them to be read aloud, limiting senators’ speaking times, and developing a code of conduct for senators and observers."
+          },
+          {
+            "type": "text",
+            "value": "These requirements come amid raised concerns over administrative overreach on senate committees. Senators have raised concerns about the creation of parallel committees, such as the advisory committee on conduct and accountability, which hold responsibilities similar to senate committees but are managed by a smaller group of people who directly report to the provost’s office."
+          },
+          {
+            "type": "text",
+            "value": "The report also lists expectations for the executive committee, which include prohibiting the chair of the executive committee from “taking action in the name of the Senate without consulting the full Executive Committee,” requiring staff to accompany the president to executive committee meetings, and requiring the chair to report meetings with trustees or administration to the executive committee, “unless otherwise requested.”"
+          },
+          {
+            "type": "text",
+            "value": "The review notes that a group of four executive committee faculty members should be reachable for immediate consultation from administration or trustees in emergencies and be designated as emergency consultants. The report also states that, “ideally, membership in this group would change each year.”"
+          },
+          {
+            "type": "text",
+            "value": "<b>The creation of three task forces</b>"
+          },
+          {
+            "type": "text",
+            "value": "Regarding its own recommendations, the report frames task forces as vehicles to reshape the senate, which the report describes as a “static institution.”"
+          },
+          {
+            "type": "text",
+            "value": "Luo, Beck, Pozen, and Slaughter all raised concerns about the task forces, which will review the structure of senate committees, the senate’s duties and powers, and the apportionment of senate seats."
+          },
+          {
+            "type": "text",
+            "value": "Columbia’s review of the senate was seen by many as an administrative tactic to further undermine the senate’s role in shared governance, eroding the powers bestowed onto the senate by the statutes and thereby consolidating decision-making power under the University administration."
+          },
+          {
+            "type": "text",
+            "value": "David Pozen, professor of law and co-chair of the provost’s advisory committee on academic freedom, noted that the triangular structure of shared governance between the University president, the senate, and the board is less democratic than often rhetorically portrayed, saying, “There’s arguably been a mismatch between the University’s legal structure and some of its rhetoric and self-conception.”"
+          },
+          {
+            "type": "text",
+            "value": "Slaughter also raised concerns about the creation of the task forces, saying they were framed to “limit the powers of the Senate” rather than “seriously and thoroughly consider” all perspectives in order to best delegate trustees’ authority and ensure the “best functioning and highest quality University that we can possibly have.”"
+          },
+          {
+            "type": "text",
+            "value": "As stated in the University’s 1810 charter, trustees have “full power and authority” in governing the University and prescribing academic, disciplinary, and other administrative processes. However, the trustees eventually delegated many of these responsibilities to other administrative bodies, including the senate, through the University statutes."
+          },
+          {
+            "type": "text",
+            "value": "Pozen noted that, while it is true that the review “kicked the can on some of the hardest issues concerning the senate” by creating the task forces, it is “healthy” that they are spending more time deliberating and reviewing “difficult issues that implicate the interest of many stakeholders who need to be engaged.” This is particularly true, he said, with the <a href=\"https://www.columbiaspectator.com/news/2026/01/25/columbia-selects-university-of-wisconsin-madison-chancellor-jennifer-mnookin-as-next-university-president-according-to-reports/\">arrival</a> of incoming University President Jennifer Mnookin."
+          },
+          {
+            "type": "text",
+            "value": "Student senators also raised major concerns over the report’s recommendation that the executive committee “should have the ability to convene without its student members.”"
+          },
+          {
+            "type": "text",
+            "value": "“It doesn’t surprise me that this is, again, the strategy that’s being taken. The perception is that student leaders cause problems for the University, and I want to disavow that perception because I think it’s unfair and inaccurate,” Luo said. “It’s insulting to the service work that’s being done by not just the student senators but council leaders and class presidents in general.”"
+          },
+          {
+            "type": "graphic",
+            "value": {
+              "asset": "appendixf.html"
+            }
+          },
+          {
+            "type": "text",
+            "value": "At the same time, the report points to the fact that the senate was “never intended to reflect a one-person-one-vote principle,” but rather to preserve majority control for tenured faculty and senior administrators. Now, with increased apportionment of seats to students, researchers, nontenured faculty, and other University constituents, the influence “of the traditional control group” has now been “modestly diluted.”"
+          },
+          {
+            "type": "text",
+            "value": "The report also draws on the statutes to clarify the powers of the senate, concluding that nearly all decision-making power lies within the hands of the trustees. Though all senate actions are “final,” they are only so under the condition that trustees express their concurrence within a given time frame. Moreover, the president also holds the power to “request that the Senate reconsider any action taken” under its responsibilities, duties, general policies, or powers."
+          },
+          {
+            "type": "text",
+            "value": "According to the report, the final proposed task force should consider whether the senate should have additional duties and powers, examine if any of those current responsibilities held by the senate should be eliminated or modified, and propose revisions to the statutes to clarify the senate’s responsibilities."
+          },
+          {
+            "type": "text",
+            "value": "It remains unclear if the senate will heed any of the 15 recommendations of the report. The senate’s next plenary will be held Friday—the first since the report’s release."
+          },
+          {
+            "type": "text",
+            "value": "While Pozen found the report to be more well-meaning and “healthy,” he also noted that he didn’t find the review to be an “earth-shattering document that suggests the need for deep change.”"
+          },
+          {
+            "type": "text",
+            "value": "“It reflects that people are trying a good faith to rebuild and improve the institution, and hopefully we’re moving beyond a period of hyper-adversarialism,” Pozen said. “Some of our deepest governance challenges are yet to be addressed because they go all the way to the top and they’re hard.”"
+          },
+          {
+            "type": "text",
+            "value": "<i>Deputy News Editor Joseph Zuloaga can be contacted at </i><a href=\"mailto:joseph.zuloaga@columbiaspectator.com\"><i>joseph.zuloaga@columbiaspectator.com</i></a><i>. Follow him on X </i><a href=\"https://twitter.com/JosephZuloaga\"><i>@josephzuloaga</i></a><i>.</i>"
+          },
+          {
+            "type": "text",
+            "value": "<i>Deputy News Editor Celine Chien can be contacted at </i><a href=\"mailto:celine.chien@columbiaspectator.com\"><i>celine.chien@columbiaspectator.com</i></a><i>. Follow Spectator on X </i><a href=\"https://x.com/ColumbiaSpec\"><i>@columbiaspec</i></a><i>.</i>"
+          },
+          {
+            "type": "text",
+            "value": "<i>Data Visualization Reporter Sita Vemuri can be contacted at </i><a href=\"mailto:sita.vemuri@columbiaspectator.com\"><i>sita.vemuri@columbiaspectator.com</i></a><i>. Follow Spectator on X </i><a href=\"https://x.com/ColumbiaSpec\"><i>@columbiaspec</i></a><i>.</i>"
+          },
+          {
+            "type": "text",
+            "value": "<b><i>Want to keep up with breaking news? Subscribe to our </i></b><a href=\"https://columbiaspectator.us4.list-manage.com/subscribe?u=a3d2eeb1ae5560ca04f82f042&id=e51c51d62d\"><b><i>email newsletter </i></b></a><b><i>and like Spectator on </i></b><a href=\"https://www.facebook.com/columbiaspectator\"><b><i>Facebook</i></b></a><b><i>. </i></b>"
+          }
+        ],
+        "headline": "Columbia’s review of the University Senate lays out road map to remodel a ‘static’ body",
+        "dek": "Despite outlining a slew of proposals to address concerns over the administration and trustees’ expanding power, points of contention remain over the language of the proposals.",
+        "date": "May 7, 2026",
+        "byline": "By <a href=\"https://www.columbiaspectator.com/contributors/celine-chien/\">Celine Chien</a><a href=\"https://www.columbiaspectator.com/contributors/celine-chien/\"> </a>and <a href=\"https://www.columbiaspectator.com/contributors/joseph-zuloaga/\">Joseph Zuloaga</a>",
+        "byline2": "Graphics by <a href=\"https://www.columbiaspectator.com/contributors/sita-vemuri/\">Sita Vemuri</a>",
+        "cover_asset": "https://cloudfront-us-east-1.images.arcpublishing.com/spectator/BPSFWGMBGJEYLLMJPXQDBRORG4.jpg",
+        "cover_caption": "Jackson Dilks / Staff Photographer",
         "USE_NEWS_NAV": true,
         "USE_EYE_NAV": false,
-        "USE_COVER_HED": false,
+        "USE_COVER_HED": true,
         "IS_EMBED": false,
-        "DOC_URL": null
+        "DOC_URL": "https://docs.google.com/document/d/1wLWb560n9lQbL3pxj_RwgNP8iLSyP3n9GBG263kXWIM/edit?tab=t.0"
       }
     }
   }

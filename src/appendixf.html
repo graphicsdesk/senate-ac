@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appendix F: Changes in Size of Senate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+/* ── Header ── */
+.page-header {
+  background: #fff;
+  border-bottom: 1px solid #d8d6d0;
+  padding: 14px 0 14px 0;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-hed {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.page-dek {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* ── Footer ── */
+.page-footer {
+  background: #fff;
+  border-top: 1px solid #d8d6d0;
+  padding: 11px 0;
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: #888;
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-footer .sources { flex: 1; }
+.page-footer .credits  { white-space: nowrap; color: #aaa; }
+
+.scroller {
+  display: grid;
+  grid-template-columns: 58% 42%;
+  max-width: 1080px;
+  margin: 0 auto;
+  height: 360px;
+}
+
+/* ── Left: chart (static — left col doesn't scroll) ── */
+.chart-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sticky-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+svg#parliament {
+  display: block;
+}
+
+/* ── Legend ── */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  justify-content: center;
+  max-width: 460px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: #333;
+  white-space: nowrap;
+}
+
+.legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Right: scrolling steps ── */
+#steps-col {
+  overflow-y: scroll;
+  height: 100%;
+  scrollbar-width: none;
+}
+#steps-col::-webkit-scrollbar { display: none; }
+
+.step {
+  height: 360px;
+  display: flex;
+  align-items: center;
+  padding: 20px 36px 20px 16px;
+}
+
+.step-card {
+  background: #fff;
+  border-radius: 6px;
+  border-left: 4px solid #ccc;
+  padding: 20px 22px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  max-width: 320px;
+  opacity: 0.35;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease,
+              box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.step-card.active {
+  opacity: 1;
+  transform: translateY(0);
+  box-shadow: 0 5px 22px rgba(0,0,0,0.14);
+}
+
+.sc-year   { font-size: 1.9rem; font-weight: bold; line-height: 1; color: #111; }
+.sc-change { font-size: 0.92rem; margin-top: 6px; font-style: italic; }
+.sc-change.add    { color: #1c6e1c; }
+.sc-change.remove { color: #b03020; }
+.sc-count  { font-size: 0.82rem; color: #666; margin-top: 3px; }
+.sc-desc   {
+  font-size: 0.8rem;
+  line-height: 1.58;
+  color: #555;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+/* ── Responsive ── */
+
+/* Tablet: 600–899px — keep two columns, scale chart to fit */
+@media (max-width: 899px) and (min-width: 600px) {
+  .scroller { height: 290px; }
+
+  .chart-col { overflow: hidden; }
+
+  /* scale(0.78): visual SVG width ≈ 359px, fits 58% col at 620px+ */
+  .sticky-figure { transform: scale(0.78); transform-origin: center; }
+
+  .step { height: 290px; }
+
+  .sc-year   { font-size: 1.6rem; }
+  .sc-change { font-size: 0.85rem; }
+  .sc-desc   { font-size: 0.77rem; }
+}
+
+/* Phone: <600px — stack chart above steps */
+@media (max-width: 599px) {
+  .page-header,
+  .page-footer { padding-left: 16px; padding-right: 16px; }
+
+  .scroller {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .chart-col {
+    height: 240px;
+    overflow: hidden;
+    align-items: flex-start;
+  }
+
+  .sticky-figure {
+    transform: scale(0.7);
+    transform-origin: top center;
+  }
+
+  #steps-col { height: 230px; }
+
+  .step {
+    height: 230px;
+    padding: 16px;
+  }
+
+  .step-card { max-width: 100%; }
+
+  .sc-year   { font-size: 1.5rem; }
+  .sc-change { font-size: 0.84rem; }
+  .sc-desc   { font-size: 0.77rem; }
+
+  .page-hed { font-size: 1.05rem; }
+  .page-dek { font-size: 0.82rem; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="viz-wrapper">
+<div class="page-header">
+  <div class="page-hed">Students and researchers have gained significant representation since 1972</div>
+  <div class="page-dek">The University Senate increased by 10 seats overall. The changes were made to better represent Columbia’s schools; for example, the Climate School makes up a significant portion of the additions due to its very recent establishment.</div>
+</div>
+<div class="scroller">
+  <div class="chart-col">
+    <div class="sticky-figure">
+      <svg id="parliament" width="460" height="264" viewBox="0 0 460 264">
+        <g id="dots-group"></g>
+        <text id="count-text"
+          x="230" y="250"
+          text-anchor="middle"
+          font-family="Roboto, sans-serif"
+          font-size="40" font-weight="bold" fill="#111">101</text>
+      </svg>
+
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+
+  <div id="steps-col"></div>
+</div>
+
+<div class="page-footer">
+  <span class="sources">Source: University Statutes and Statute Amendments, Senate Review Committee Report</span>
+  <span class="credits">Graphic by Sita Vemuri</span>
+</div>
+</div>
+
+<script>
+history.scrollRestoration = 'manual';
+
+const NS = 'http://www.w3.org/2000/svg';
+
+/* ── Constituency types ── */
+const TYPES = {
+  admin:      { label: 'Administration',       color: '#ea580c' },   // Orange
+  adminStaff: { label: 'Administrative Staff', color: '#c4a882' },   // Beige
+  alumni:     { label: 'Alumni',               color: '#9333ea' },   // Purple
+  libraries:  { label: 'Libraries',            color: '#65a30d' },   // Lime
+  resOfficer: { label: 'Research Officers',    color: '#ca8a04' },   // Yellow
+  faculty:    { label: 'Faculty',              color: '#0d9488' },   // Teal
+  student:    { label: 'Students',             color: '#db2777' },   // Pink
+};
+
+/*
+ * 112 seat slots across full history.
+ * since = first year active (omit = always active from start)
+ * until = year when removed (seat is active for year < until)
+ *
+ * Composition verified per year:
+ *  Pre-1972 (1968): admin9 + staff2 + alumni2 + lib2 + res2 + fac62 + facUntil1976(1) + stu21 = 101
+ *  1972:  +stu108 → 102
+ *  1976:  facUntil1976 removed → 101
+ *  2001:  +stu109 → 102
+ *  2003:  +res17-20 → 106
+ *  2004:  +stu110 → 107
+ *  2010:  +fac84 → 108
+ *  2022:  +fac85 +fac86 +stu111 → 111
+ */
+const SEAT_DEFS = [
+  // Administration (9) — indices 0-8
+  ...Array(9).fill(0).map(() => ({ type: 'admin' })),
+  // Administrative Staff (2) — indices 9-10
+  ...Array(2).fill(0).map(() => ({ type: 'adminStaff' })),
+  // Alumni (2) — indices 11-12
+  ...Array(2).fill(0).map(() => ({ type: 'alumni' })),
+  // Libraries (2) — indices 13-14
+  ...Array(2).fill(0).map(() => ({ type: 'libraries' })),
+  // Research Officers original (2) — indices 15-16
+  ...Array(2).fill(0).map(() => ({ type: 'resOfficer' })),
+  // Research Officers added 2003 (4) — indices 17-20
+  ...Array(4).fill(0).map(() => ({ type: 'resOfficer', since: 2003 })),
+  // Faculty stable (62) — indices 21-82
+  ...Array(62).fill(0).map(() => ({ type: 'faculty' })),
+  // Faculty removed 1976 (1) — index 83
+  { type: 'faculty', until: 1976 },
+  // Faculty added 2010 TTOT (1) — index 84
+  { type: 'faculty', since: 2010 },
+  // Faculty added 2022 Tenured (1) — index 85
+  { type: 'faculty', since: 2022 },
+  // Faculty added 2022 TTOT (1) — index 86
+  { type: 'faculty', since: 2022 },
+  // Students original (21) — indices 87-107
+  ...Array(21).fill(0).map(() => ({ type: 'student' })),
+  // Student added 1972 — index 108
+  { type: 'student', since: 1972 },
+  // Student added 2001 — index 109
+  { type: 'student', since: 2001 },
+  // Student added 2004 — index 110
+  { type: 'student', since: 2004 },
+  // Student added 2022 — index 111
+  { type: 'student', since: 2022 },
+];
+
+/* Which seat slots are active for a given numeric year */
+function activeIndices(year) {
+  return SEAT_DEFS
+    .map((def, i) => ({ def, i }))
+    .filter(({ def }) => {
+      if (def.since  && year <  def.since)  return false;
+      if (def.until  && year >= def.until)  return false;
+      return true;
+    })
+    .map(({ i }) => i);
+}
+
+/* Timeline — year is a number for comparison; yearLabel is displayed */
+const TIMELINE = [
+  { yearLabel: 'Pre-1972', year: 1968, change: null,
+    typeHint: null,
+    desc: '101 voting members.' },
+  { yearLabel: '1972', year: 1972, change: '+1 Student seat',
+    typeHint: 'student',
+    desc: 'To provide voting privileges to Barnard College students.' },
+  { yearLabel: '1976', year: 1976, change: '−1 Faculty seat',
+    typeHint: 'faculty',
+    desc: 'To remove College of Pharmaceutical Sciences representation.' },
+  { yearLabel: '2001', year: 2001, change: '+1 Student seat',
+    typeHint: 'student',
+    desc: 'To increase Columbia Corporation seats from 21 to 22.' },
+  { yearLabel: '2003', year: 2003, change: '+4 Research Officer seats',
+    typeHint: 'resOfficer',
+    desc: 'To increase Research Officer seats from two to six.' },
+  { yearLabel: '2004', year: 2004, change: '+1 Student seat',
+    typeHint: 'student',
+    desc: 'To establish one Student Senator seat for Teacher\'s College.' },
+  { yearLabel: '2010', year: 2010, change: '+1 TTOT Faculty seat',
+    typeHint: 'faculty',
+    desc: 'To add a Nontenured Faculty seat for Professional Studies.' },
+  { yearLabel: '2022 – Present', year: 2022, change: '+1 Tenured, +1 TTOT, +1 Student seat',
+    typeHint: 'faculty',
+    desc: 'No amendment added; added three seats to represent Climate School.' },
+];
+
+/* ── Parliament layout ── */
+const SVG_W = 460, SVG_H = 264;
+const CX = SVG_W / 2;
+const CY = SVG_H - 16;
+const INNER_R = 58, OUTER_R = 198, N_ROWS = 5;
+const DOT_R = 6;
+
+function computePositions(n) {
+  const radii = Array.from({ length: N_ROWS }, (_, i) =>
+    INNER_R + (OUTER_R - INNER_R) * i / (N_ROWS - 1)
+  );
+  const totalR = radii.reduce((a, b) => a + b, 0);
+  const counts = radii.map(r => Math.round(n * r / totalR));
+  const headSum = counts.slice(0, -1).reduce((a, b) => a + b, 0);
+  counts[N_ROWS - 1] = n - headSum;
+
+  const rows = [];
+  radii.forEach((r, ri) => {
+    const k = counts[ri];
+    const row = [];
+    for (let s = 0; s < k; s++) {
+      const angle = k > 1 ? Math.PI * s / (k - 1) : Math.PI / 2;
+      row.push({ x: CX - r * Math.cos(angle), y: CY - r * Math.sin(angle) });
+    }
+    rows.push(row);
+  });
+  rows.reverse(); // outer row first, left-to-right within each row
+  return rows.flat();
+}
+
+/* Tiebreaker when two types have the same seat count */
+const TYPE_ORDER = { faculty: 0, student: 1, admin: 2, resOfficer: 3, adminStaff: 4, alumni: 5, libraries: 6 };
+
+/* ── Dot rendering with stable seat IDs ── */
+const group     = document.getElementById('dots-group');
+const countText = document.getElementById('count-text');
+const dotMap    = new Map(); // seatIndex → <circle>
+let   currentIdx = -1;
+
+function rAF2(fn) {
+  requestAnimationFrame(() => requestAnimationFrame(fn));
+}
+
+function renderYear(year, seats) {
+  const active = activeIndices(year);
+  const typeCounts = {};
+  active.forEach(id => { const t = SEAT_DEFS[id].type; typeCounts[t] = (typeCounts[t] || 0) + 1; });
+  // largest group → outer-left; tiebreak by TYPE_ORDER
+  active.sort((a, b) => {
+    const diff = typeCounts[SEAT_DEFS[b].type] - typeCounts[SEAT_DEFS[a].type];
+    return diff !== 0 ? diff : TYPE_ORDER[SEAT_DEFS[a].type] - TYPE_ORDER[SEAT_DEFS[b].type];
+  });
+  const N      = active.length;
+  const pos    = computePositions(N);
+
+  /* 1 — remove seats no longer active */
+  for (const [id, el] of dotMap.entries()) {
+    if (!active.includes(id)) {
+      el.style.opacity   = '0';
+      el.style.transform = `translate(${CX}px,${CY}px) scale(0.15)`;
+      const ref = el;
+      setTimeout(() => { if (group.contains(ref)) group.removeChild(ref); }, 480);
+      dotMap.delete(id);
+    }
+  }
+
+  /* 2 — move existing dots to new positions */
+  active.forEach((id, pi) => {
+    if (dotMap.has(id)) {
+      const el = dotMap.get(id);
+      el.style.transform = `translate(${pos[pi].x}px,${pos[pi].y}px) scale(1)`;
+      el.style.opacity   = '1';
+    }
+  });
+
+  /* 3 — add new dots */
+  active.forEach((id, pi) => {
+    if (!dotMap.has(id)) {
+      const def   = SEAT_DEFS[id];
+      const color = TYPES[def.type].color;
+      const el    = document.createElementNS(NS, 'circle');
+      el.setAttribute('r', DOT_R);
+      el.setAttribute('fill', color);
+      el.setAttribute('stroke', '#e8e8e8');
+      el.setAttribute('stroke-width', '2');
+      el.style.transform  = `translate(${CX}px,${CY}px) scale(0.15)`;
+      el.style.opacity    = '0';
+      el.style.transition = 'transform 0.5s cubic-bezier(0.34,1.56,0.64,1), opacity 0.28s ease';
+      group.appendChild(el);
+      dotMap.set(id, el);
+      const px = pos[pi].x, py = pos[pi].y;
+      rAF2(() => {
+        el.style.transform = `translate(${px}px,${py}px) scale(1)`;
+        el.style.opacity   = '1';
+      });
+    }
+  });
+
+  countText.textContent = seats;
+}
+
+/* ── Legend ── */
+const legendEl = document.getElementById('legend');
+Object.entries(TYPES).forEach(([, { label, color }]) => {
+  const item = document.createElement('div');
+  item.className = 'legend-item';
+  item.innerHTML = `<div class="legend-dot" style="background:${color}"></div><span>${label}</span>`;
+  legendEl.appendChild(item);
+});
+
+/* ── Step cards ── */
+const stepsCol = document.getElementById('steps-col');
+TIMELINE.forEach((t, i) => {
+  const div = document.createElement('div');
+  div.className   = 'step';
+  div.dataset.idx = i;
+
+  const accentColor = t.typeHint ? TYPES[t.typeHint].color : '#999';
+  const changeClass = t.change
+    ? (t.change.startsWith('+') ? 'add' : 'remove')
+    : '';
+
+  div.innerHTML = `
+    <div class="step-card" style="border-left-color:${accentColor}">
+      <div class="sc-year">${t.yearLabel}</div>
+      ${t.change ? `<div class="sc-change ${changeClass}">${t.change}</div>` : ''}
+      <div class="sc-desc">${t.desc}</div>
+    </div>`;
+  stepsCol.appendChild(div);
+});
+
+/* ── Scroll activation ── */
+function activate(idx) {
+  if (idx === currentIdx) return;
+  currentIdx = idx;
+  const t = TIMELINE[idx];
+  renderYear(t.year, activeIndices(t.year).length);
+  document.querySelectorAll('.step-card').forEach((el, i) =>
+    el.classList.toggle('active', i === idx)
+  );
+}
+
+/* Scope to stepsCol so embedded pages with other .step elements don't cause out-of-bounds idx */
+const steps = Array.from(stepsCol.querySelectorAll('.step'));
+
+const scrollerEl = document.querySelector('.scroller');
+
+/* Forward wheel from anywhere on the viz to stepsCol.
+   Let page scroll through at the top and bottom edges. */
+scrollerEl.addEventListener('wheel', (e) => {
+  const atTop    = stepsCol.scrollTop <= 0 && e.deltaY < 0;
+  const atBottom = stepsCol.scrollTop >= stepsCol.scrollHeight - stepsCol.clientHeight - 1 && e.deltaY > 0;
+  if (atTop || atBottom) return;
+
+  e.preventDefault();
+  stepsCol.scrollTop += e.deltaY;
+}, { passive: false });
+
+stepsCol.addEventListener('scroll', () => {
+  const colRect = stepsCol.getBoundingClientRect();
+  const mid = colRect.top + colRect.height / 2;
+  let best = 0, bestDist = Infinity;
+  steps.forEach((s, i) => {
+    const r = s.getBoundingClientRect();
+    const d = Math.abs((r.top + r.bottom) / 2 - mid);
+    if (d < bestDist) { bestDist = d; best = i; }
+  });
+  activate(best);
+}, { passive: true });
+
+activate(0);
+</script>
+</body>
+</html>

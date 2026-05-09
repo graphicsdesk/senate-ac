@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Survey Visualization</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3/build/scrollama.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flubber@0.4.2/build/flubber.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #fff;
+      color: #222;
+      scrollbar-gutter: stable;
+    }
+
+    #scrolly {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    #sticky {
+      position: sticky;
+      top: 0;
+      grid-row: 1;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.5rem 0;
+      background: #fff;
+      z-index: 10;
+    }
+
+    #text-container {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      text-align: center;
+    }
+
+    .viz-text {
+      grid-row: 1;
+      grid-column: 1;
+      align-self: start;
+      color: #333;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .viz-text.active { opacity: 1; }
+
+    .viz-hed {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #111;
+    }
+
+    .viz-dek {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #666;
+    }
+
+    #viz {
+      width: 100%;
+      max-width: 960px;
+    }
+
+    /* step 1 short so transition fires quickly; step 2 long to linger on waffles */
+    #steps { pointer-events: none; grid-row: 1; }
+    #steps .step  { opacity: 0; }
+    #steps .step[data-step="1"] { height: 10vh; }
+    #steps .step[data-step="2"] { height: 50vh; }
+
+    .viz-footer {
+      border-top: 1px solid #e0e0e0;
+      padding: 7px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.68rem;
+      color: #888;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .viz-footer .sources { flex: 1; }
+    .viz-footer .credits  { white-space: nowrap; color: #aaa; }
+
+    @media (max-width: 1023px) {
+      .viz-hed { font-size: 1.2rem; }
+    }
+
+    @media (max-width: 1023px) {
+      #viz { max-width: 750px; }
+      #steps .step[data-step="2"] { height: 80vh; }
+    }
+
+    @media (max-width: 599px) {
+      #sticky { gap: 0.5rem; }
+      .viz-hed { font-size: 1rem; line-height: 1.3; }
+      .viz-dek { font-size: 0.82rem; }
+      .viz-footer { flex-direction: column; align-items: flex-start; gap: 3px; }
+      .viz-footer .credits { align-self: flex-end; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="scrolly">
+<div id="sticky">
+  <div id="text-container">
+    <p class="viz-text active" id="text-1">
+      <span class="viz-hed">Students comprised the largest category of respondents at over a third of responses</span>
+    </p>
+    <p class="viz-text" id="text-2">
+      <span class="viz-hed">However, students also had the lowest response rate</span>
+      <span class="viz-dek">Overall, the survey results come from a very small subset of constituents: Only 3.8% of the 58,762 survey recipients responded.</span>
+    </p>
+  </div>
+  <svg id="viz" viewBox="0 0 1200 450" preserveAspectRatio="xMidYMid meet"></svg>
+</div>
+
+<div id="steps">
+  <div class="step" data-step="1"></div>
+  <div class="step" data-step="2"></div>
+</div>
+
+</div><!-- #scrolly -->
+
+<div class="viz-footer">
+  <span class="sources">Source: Marketing Cloud Constituent Survey, Senate Review Committee Report</span>
+  <span class="credits">Graphic by Sita Vemuri</span>
+</div>
+
+<script>
+history.scrollRestoration = 'manual';
+
+// ── Fixed constants ────────────────────────────────────────────────────────
+const R_OUT = 130, R_IN = 68;
+const COLORS = ["#4E79A7", "#F28E2B", "#B07AA1", "#59A14F"];
+const SQ = 26, GAP = 2, CELL = SQ + GAP;
+
+// ── Responsive layout configs ─────────────────────────────────────────────
+// All non-desktop layouts use a 750px-wide viewBox so donut leader labels
+// (CX ± ~174px + ~175px text) fit without clipping (worst case ≈ 724px).
+// Waffle columns preserve the 307px inter-column gap from the desktop design.
+//   Tablet 2×2: 2 cols × 278px + 29px gap = 585px → offset = (750−585)/2 = 82.5 → 82
+//   Phone  1×4: single col, offset = (750−278)/2 = 236; row gap = 48px
+const LAYOUTS = {
+  desktop: {
+    vb:   '0 0 1200 450',
+    cx: 600, cy: 220,
+    wpos: [{x:0,y:155},{x:307,y:155},{x:614,y:155},{x:921,y:155}],
+  },
+  tablet: {
+    vb:   '0 0 750 870',
+    cx: 375, cy: 220,
+    wpos: [{x:82,y:155},{x:389,y:155},{x:82,y:563},{x:389,y:563}],
+  },
+  phone: {
+    vb:   '0 0 750 1610',
+    cx: 375, cy: 220,
+    wpos: [{x:236,y:120},{x:236,y:516},{x:236,y:912},{x:236,y:1308}],
+  },
+};
+
+function bpName() {
+  const w = window.innerWidth;
+  if (w < 600)  return 'phone';
+  if (w < 1024) return 'tablet';
+  return 'desktop';
+}
+
+// ── Data ─────────────────────────────────────────────────────────────────
+const donutData = [
+  { label: "Enrolled Students",      pct: 36.9 },
+  { label: "Officers of Instruction", pct: 24.2 },
+  { label: "Officers of Research",    pct: 12.7 },
+  { label: "Other Staff",             pct: 26.3 },
+];
+
+const waffleData = [
+  { rate: 2.3,  lines: ["Enrolled Students", "(Undergraduate and Graduate)"] },
+  { rate: 11.5, lines: ["Officers of Instruction"] },
+  { rate: 9.9,  lines: ["Officers of Research"] },
+  { rate: 3.8,  lines: ["Other Staff", "(Deans, Administrators, Librarians, Support Staff)"] },
+];
+
+// ── Helpers ───────────────────────────────────────────────────────────────
+function rectPath(x, y) { return `M${x},${y}h${SQ}v${SQ}h${-SQ}Z`; }
+
+// ── SVG ──────────────────────────────────────────────────────────────────
+const svg = d3.select("#viz");
+
+// ── Pie/arc — position-independent, computed once ─────────────────────────
+const pie    = d3.pie().value(d => d.pct).sort(null).padAngle(0.022);
+const arcGen = d3.arc().innerRadius(R_IN).outerRadius(R_OUT);
+const pieData = pie(donutData);
+const arcPathStrings = pieData.map(d => arcGen(d));
+
+// ── Mutable layout state ──────────────────────────────────────────────────
+let DONUT_CX, DONUT_CY, WPOS;
+let donutG, waffleG, filledAbsPaths;
+let currentState = 'donut';
+let activeBP = null;
+
+// ── Build ─────────────────────────────────────────────────────────────────
+function buildViz(layout) {
+  const L = LAYOUTS[layout];
+  DONUT_CX = L.cx; DONUT_CY = L.cy; WPOS = L.wpos;
+
+  svg.attr('viewBox', L.vb);
+  svg.selectAll('*').remove();
+
+  // Donut group
+  donutG = svg.append('g')
+    .attr('id', 'donut-g')
+    .attr('transform', `translate(${DONUT_CX},${DONUT_CY})`);
+
+  pieData.forEach((d, i) => {
+    donutG.append('path')
+      .attr('class', `donut-static arc-${i}`)
+      .attr('d', arcPathStrings[i])
+      .attr('fill', COLORS[i])
+      .attr('stroke', '#fff')
+      .attr('stroke-width', 1.5);
+  });
+
+  svg.append('text').attr('class', 'donut-static')
+    .attr('x', DONUT_CX).attr('y', 24)
+    .attr('text-anchor', 'middle')
+    .attr('font-size', 15).attr('fill', '#333').attr('font-weight', 'bold')
+    .text('Survey Respondents by School');
+
+  donutG.append('text').attr('class', 'donut-static')
+    .attr('text-anchor', 'middle').attr('dy', '-0.4em')
+    .attr('font-size', 13).attr('fill', '#bbb').text('% of');
+  donutG.append('text').attr('class', 'donut-static')
+    .attr('text-anchor', 'middle').attr('dy', '0.85em')
+    .attr('font-size', 13).attr('fill', '#bbb').text('Respondents');
+
+  pieData.forEach((d, i) => {
+    const mid   = (d.startAngle + d.endAngle) / 2;
+    const sinA  = Math.sin(mid), cosA = -Math.cos(mid);
+    const right = sinA >= 0;
+    const x0 = sinA * R_OUT,             y0 = cosA * R_OUT;
+    const x1 = sinA * (R_OUT + 22),      y1 = cosA * (R_OUT + 22);
+    const x2 = x1 + (right ? 18 : -18),  y2 = y1;
+    const anchor = right ? 'start' : 'end';
+    const tx = x2 + (right ? 4 : -4);
+
+    donutG.append('polyline').attr('class', 'donut-static')
+      .attr('points', `${x0},${y0} ${x1},${y1} ${x2},${y2}`)
+      .attr('fill', 'none').attr('stroke', '#ccc').attr('stroke-width', 1);
+    donutG.append('text').attr('class', 'donut-static')
+      .attr('x', tx).attr('y', y2 - 5).attr('text-anchor', anchor)
+      .attr('font-size', 13).attr('fill', '#555').text(donutData[i].label);
+    donutG.append('text').attr('class', 'donut-static')
+      .attr('x', tx).attr('y', y2 + 11).attr('text-anchor', anchor)
+      .attr('font-size', 15).attr('font-weight', 'bold').attr('fill', COLORS[i])
+      .text(`${donutData[i].pct}%`);
+  });
+
+  // Waffle group
+  waffleG = svg.append('g').attr('id', 'waffle-g').attr('opacity', 0);
+
+  waffleG.append('text')
+    .attr('x', DONUT_CX).attr('y', 24).attr('text-anchor', 'middle')
+    .attr('font-size', 15).attr('fill', '#333').attr('font-weight', 'bold')
+    .text('Response Rate of Each School');
+
+  filledAbsPaths = [];
+  waffleData.forEach((d, i) => {
+    const pos    = WPOS[i];
+    const filled = Math.round(d.rate);
+    const fp = [], ep = [];
+
+    for (let sq = 0; sq < 100; sq++) {
+      const col = sq % 10, row = Math.floor(sq / 10);
+      const p = rectPath(pos.x + col * CELL, pos.y + row * CELL);
+      if (sq < filled) fp.push(p);
+      else             ep.push({ path: p, row, col });
+    }
+
+    filledAbsPaths.push(fp);
+
+    ep.forEach(({ path, row, col }) => {
+      waffleG.append('path').attr('class', 'grey-sq')
+        .attr('d', path).attr('fill', '#e0e0e0').attr('opacity', 0)
+        .attr('transform', `translate(0,${280 + (9 - row) * CELL})`)
+        .attr('data-row', row).attr('data-col', col);
+    });
+
+    const lx = pos.x, ly = pos.y - 68;
+    waffleG.append('text').attr('x', lx).attr('y', ly)
+      .attr('font-size', 28).attr('font-weight', 'bold').attr('fill', COLORS[i])
+      .text(`${d.rate}%`);
+    d.lines.forEach((line, li) => {
+      waffleG.append('text').attr('x', lx).attr('y', ly + 30 + li * 14)
+        .attr('font-size', 12).attr('fill', '#666').text(line);
+    });
+  });
+}
+
+// ── Transitions ───────────────────────────────────────────────────────────
+function showDonut() {
+  svg.selectAll('.grey-sq').interrupt().each(function() {
+    const row = +d3.select(this).attr('data-row');
+    d3.select(this).attr('opacity', 0)
+      .attr('transform', `translate(0,${280 + (9 - row) * CELL})`);
+  });
+  waffleG.transition().duration(200).attr('opacity', 0);
+
+  const morphPaths = donutG.selectAll('.morph-path');
+  if (morphPaths.empty()) {
+    svg.selectAll('.donut-static').interrupt().transition().duration(450).attr('opacity', 1);
+    return;
+  }
+
+  morphPaths.each(function() {
+    const el = d3.select(this);
+    el.interrupt();
+    const gi = +el.attr('data-group');
+    const interp = flubber.interpolate(el.attr('d'), arcPathStrings[gi], { maxSegmentLength: 6 });
+    el.transition().delay(gi * 60).duration(700).ease(d3.easeCubicInOut)
+      .attrTween('d', () => interp)
+    .transition().duration(120).attr('opacity', 0).remove();
+  });
+
+  svg.selectAll('.donut-static').interrupt().attr('opacity', 0)
+    .transition().delay(680).duration(380).attr('opacity', 1);
+}
+
+function showWaffle() {
+  svg.selectAll('.morph-path').remove();
+  svg.selectAll('.donut-static').transition().duration(350).attr('opacity', 0);
+  waffleG.transition().delay(300).duration(150).attr('opacity', 1);
+
+  const BASE_RISE = 280, BASE_DUR = 500;
+  svg.selectAll('.grey-sq').each(function() {
+    const el  = d3.select(this);
+    const row = +el.attr('data-row'), col = +el.attr('data-col');
+    const riseDist = BASE_RISE + (9 - row) * CELL;
+    el.interrupt().attr('opacity', 1)
+      .attr('transform', `translate(0,${riseDist})`)
+      .transition()
+      .delay(1200 + col * 48)
+      .duration(BASE_DUR * Math.sqrt(riseDist / BASE_RISE))
+      .ease(d3.easeCubicOut)
+      .attr('transform', 'translate(0,0)');
+  });
+
+  waffleData.forEach((d, i) => {
+    const fp = filledAbsPaths[i];
+    if (!fp.length) return;
+    const targetLocalPaths = fp.map(p => {
+      const m = p.match(/^M([\d.]+),([\d.]+)/);
+      return rectPath(parseFloat(m[1]) - DONUT_CX, parseFloat(m[2]) - DONUT_CY);
+    });
+    targetLocalPaths.map(target =>
+      flubber.interpolate(arcPathStrings[i], target, { maxSegmentLength: 6 })
+    ).forEach(interp => {
+      donutG.append('path')
+        .attr('class', 'morph-path').attr('data-group', i)
+        .attr('d', interp(0)).attr('fill', COLORS[i])
+        .transition().delay(i * 90).duration(850).ease(d3.easeCubicInOut)
+        .attrTween('d', () => interp);
+    });
+  });
+}
+
+// ── Text helper ───────────────────────────────────────────────────────────
+function setActiveText(n) {
+  document.querySelectorAll('.viz-text').forEach(el => el.classList.remove('active'));
+  document.getElementById(`text-${n}`).classList.add('active');
+}
+
+// ── Init / rebuild on breakpoint change ───────────────────────────────────
+function initLayout() {
+  const newBP = bpName();
+  if (newBP === activeBP) return;
+  activeBP = newBP;
+  buildViz(newBP);
+  if (currentState === 'waffle') showWaffle();
+}
+
+initLayout();
+
+// ── Scrollama ─────────────────────────────────────────────────────────────
+const scroller = scrollama();
+scroller
+  .setup({ step: '#steps .step', offset: 0.3 })
+  .onStepEnter(({ index }) => {
+    setActiveText(index + 1);
+    if (index === 0) { currentState = 'donut';  showDonut(); }
+    if (index === 1) { currentState = 'waffle'; showWaffle(); }
+  })
+  .onStepExit(({ index, direction }) => {
+    if (index === 1 && direction === 'up') {
+      setActiveText(1);
+      currentState = 'donut';
+      showDonut();
+    }
+  });
+
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { initLayout(); scroller.resize(); }, 150);
+});
+</script>
+</body>
+</html>
