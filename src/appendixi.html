@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Survey Visualization</title>
+  <title>Appendix I</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/scrollama@3/build/scrollama.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/flubber@0.4.2/build/flubber.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -247,7 +246,7 @@ function buildViz(layout) {
     .attr('x', DONUT_CX).attr('y', 24)
     .attr('text-anchor', 'middle')
     .attr('font-size', 15).attr('fill', '#333').attr('font-weight', 'bold')
-    .text('Survey Respondents by School');
+    .text('Respondents by School');
 
   donutG.append('text').attr('class', 'donut-static')
     .attr('text-anchor', 'middle').attr('dy', '-0.4em')
@@ -403,27 +402,33 @@ function initLayout() {
 
 initLayout();
 
-// ── Scrollama ─────────────────────────────────────────────────────────────
-const scroller = scrollama();
-scroller
-  .setup({ step: '#steps .step', offset: 0.3 })
-  .onStepEnter(({ index }) => {
-    setActiveText(index + 1);
-    if (index === 0) { currentState = 'donut';  showDonut(); }
-    if (index === 1) { currentState = 'waffle'; showWaffle(); }
-  })
-  .onStepExit(({ index, direction }) => {
-    if (index === 1 && direction === 'up') {
-      setActiveText(1);
-      currentState = 'donut';
-      showDonut();
-    }
-  });
+// ── Scroll driver ─────────────────────────────────────────────────────────
+// Measure step2's absolute page position once; compare only window.scrollY
+// during scroll so layout reflows from other components can't corrupt it.
+const step2El = document.querySelector('#steps .step[data-step="2"]');
+let triggerScrollY;
+
+function measureTrigger() {
+  triggerScrollY = step2El.getBoundingClientRect().top + window.scrollY
+                   - window.innerHeight * 0.3;
+}
+
+function onScroll() {
+  if (window.scrollY >= triggerScrollY && currentState === 'donut') {
+    setActiveText(2); currentState = 'waffle'; showWaffle();
+  } else if (window.scrollY < triggerScrollY && currentState === 'waffle') {
+    setActiveText(1); currentState = 'donut'; showDonut();
+  }
+}
+
+measureTrigger();
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 let resizeTimer;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => { initLayout(); scroller.resize(); }, 150);
+  resizeTimer = setTimeout(() => { measureTrigger(); initLayout(); onScroll(); }, 150);
 });
 </script>
 </body>

@@ -43,12 +43,6 @@
             }
           },
           {
-            "type": "graphic",
-            "value": {
-              "asset": "appendixkl.html"
-            }
-          },
-          {
             "type": "text",
             "value": "Student affairs committee co-chair Matthew Beck, a third-year doctoral candidate in engineering, and vice chair Helen Han Wei Luo, a fourth-year doctoral candidate in philosophy, raised concerns over the review in interviews with Spectator, arguing that many recommendations would continue sidelining student leadership from faculty leadership."
           },
@@ -63,6 +57,12 @@
           {
             "type": "text",
             "value": "The 47-page report paints a picture of a “static” University Senate needing a jumpstart to reengage with a community unfamiliar with its functions and leaves unanswered questions pertaining to ongoing oversight of the senate’s duties and powers."
+          },
+          {
+            "type": "graphic",
+            "value": {
+              "asset": "appendixkl.html"
+            }
           },
           {
             "type": "text",
@@ -192,6 +192,10 @@
           },
           {
             "type": "text",
+            "value": "<div style=\"max-width: 600px; margin: 20px auto;\"><div style=\"min-height:509px\" id=\"datawrapper-vis-zeZyB\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/zeZyB/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-zeZyB\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/zeZyB/full.png\" alt=\"Students are least familiar with the senate’s role or purpose, according to the 2025 constituent survey (Bar Chart)\" /></noscript></div></div>"
+          },
+          {
+            "type": "text",
             "value": "Another recommendation sought to consider senator compensation “as a means of stimulating interest in running for election and contributing meaningfully to committee work.” Suggested compensation methods would include release from some teaching obligations, additional credit toward the teaching requirement to obtain research leaves, or salary supplements, though the report does not specify an amount."
           },
           {
@@ -224,6 +228,10 @@
           },
           {
             "type": "text",
+            "value": "<div style=\"max-width: 600px; margin: 20px auto;\"><div style=\"min-height:309px\" id=\"datawrapper-vis-hlFhV\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/hlFhV/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-hlFhV\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/hlFhV/full.png\" alt=\"The 2023-24 campus protests were the most discussed ‘crisis’ in recent years (Bar Chart)\" /></noscript></div></div>"
+          },
+          {
+            "type": "text",
             "value": "These requirements come amid raised concerns over administrative overreach on senate committees. Senators have raised concerns about the creation of parallel committees, such as the advisory committee on conduct and accountability, which hold responsibilities similar to senate committees but are managed by a smaller group of people who directly report to the provost’s office."
           },
           {
@@ -249,6 +257,12 @@
           {
             "type": "text",
             "value": "Columbia’s review of the senate was seen by many as an administrative tactic to further undermine the senate’s role in shared governance, eroding the powers bestowed onto the senate by the statutes and thereby consolidating decision-making power under the University administration."
+          },
+          {
+            "type": "graphic",
+            "value": {
+              "asset": "appendixf.html"
+            }
           },
           {
             "type": "text",
@@ -282,12 +296,6 @@
               "caption": "",
               "credit": "",
               "class": "unresponsive"
-            }
-          },
-          {
-            "type": "graphic",
-            "value": {
-              "asset": "appendixf.html"
             }
           },
           {
