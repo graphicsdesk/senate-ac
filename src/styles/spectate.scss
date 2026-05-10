@@ -526,6 +526,11 @@ header {
   .image {
     max-width: 50vw;
   }
+
+  .unresponsive {
+    max-width: 100vw;
+  }
+
  }
  
 
@@ -559,5 +564,11 @@ header {
     background-color: #ccc;
     margin-top: 29px;
     margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .unresponsive {
+    display: none;
   }
 }

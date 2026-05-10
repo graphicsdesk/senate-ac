@@ -1,4 +1,4 @@
-<div class="image width-{{ item.value.width }}">
+<div class="image width-{{ item.value.width }} {{ item.value.class || '' }}">
   <img src="{{ item.value.asset }}" />
   <p class="image-caption-text">
      <if condition="item.value.caption">

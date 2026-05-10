@@ -43,6 +43,12 @@
             }
           },
           {
+            "type": "graphic",
+            "value": {
+              "asset": "appendixkl.html"
+            }
+          },
+          {
             "type": "text",
             "value": "Student affairs committee co-chair Matthew Beck, a third-year doctoral candidate in engineering, and vice chair Helen Han Wei Luo, a fourth-year doctoral candidate in philosophy, raised concerns over the review in interviews with Spectator, arguing that many recommendations would continue sidelining student leadership from faculty leadership."
           },
@@ -267,6 +273,16 @@
           {
             "type": "text",
             "value": "“It doesn’t surprise me that this is, again, the strategy that’s being taken. The perception is that student leaders cause problems for the University, and I want to disavow that perception because I think it’s unfair and inaccurate,” Luo said. “It’s insulting to the service work that’s being done by not just the student senators but council leaders and class presidents in general.”"
+          },
+          {
+            "type": "image",
+            "value": {
+              "width": "100%",
+              "asset": "../assets/appendixq.svg",
+              "caption": "",
+              "credit": "",
+              "class": "unresponsive"
+            }
           },
           {
             "type": "graphic",
