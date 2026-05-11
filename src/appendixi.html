@@ -19,35 +19,38 @@
       scrollbar-gutter: stable;
     }
 
-    #scrolly {
-      display: grid;
-      grid-template-columns: 1fr;
-      max-width: 1080px;
-      margin: 0 auto;
+    /* ── Zone / sticky container ── */
+    #appendixi-zone {
+      height: calc((100dvh - 46px) + 100vh);
     }
 
-    #sticky {
-      position: sticky;
-      top: 46px;
-      grid-row: 1;
-      align-self: start;
+    #appendixi-viz {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.5rem 0;
-      background: #fff;
-      z-index: 10;
+      height: calc(100dvh - 46px);
+      overflow: hidden;
+      position: sticky;
+      top: 46px;
     }
 
-    #text-container {
+    /* ── Header ── */
+    #appendixi-viz .ai-header {
+      flex: 0 0 auto;
+      border-bottom: 1px solid #d8d6d0;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #appendixi-viz #text-container {
       width: 100%;
       max-width: 960px;
       display: grid;
       text-align: center;
     }
 
-    .viz-text {
+    #appendixi-viz .viz-text {
       grid-row: 1;
       grid-column: 1;
       align-self: start;
@@ -60,93 +63,101 @@
       gap: 6px;
     }
 
-    .viz-text.active { opacity: 1; }
+    #appendixi-viz .viz-text.active { opacity: 1; }
 
-    .viz-hed {
+    #appendixi-viz .viz-hed {
       font-size: 1.5rem;
       font-weight: 700;
       line-height: 1.25;
       color: #111;
     }
 
-    .viz-dek {
+    #appendixi-viz .viz-dek {
       font-size: 0.92rem;
       line-height: 1.6;
       color: #666;
     }
 
-    #viz {
-      width: 100%;
-      max-width: 960px;
+    /* ── Chart area ── */
+    #appendixi-viz .ai-chart {
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px 32px;
     }
 
-    /* step 1 short so transition fires quickly; step 2 long to linger on waffles */
-    #steps { pointer-events: none; grid-row: 1; }
-    #steps .step  { opacity: 0; }
-    #steps .step[data-step="1"] { height: 10vh; }
-    #steps .step[data-step="2"] { height: 50vh; }
+    #appendixi-viz .ai-chart svg {
+      max-width: 100%;
+      max-height: 100%;
+    }
 
-    .viz-footer {
+    /* ── Footer ── */
+    #appendixi-viz .ai-footer {
+      flex: 0 0 auto;
       border-top: 1px solid #e0e0e0;
-      padding: 7px 0;
+      padding: 7px 32px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
       font-size: 0.68rem;
       color: #888;
-      max-width: 1080px;
-      margin: 0 auto;
     }
 
-    .viz-footer .sources { flex: 1; }
-    .viz-footer .credits  { white-space: nowrap; color: #aaa; }
+    #appendixi-viz .ai-footer .sources { flex: 1; }
+    #appendixi-viz .ai-footer .credits { white-space: nowrap; color: #aaa; }
 
-    @media (max-width: 1023px) {
-      .viz-hed { font-size: 1.2rem; }
+    /* ── Responsive ── */
+    @media (min-width: 1024px) {
+      #appendixi-viz .ai-chart { padding: 16px 100px; }
     }
 
     @media (max-width: 1023px) {
-      #viz { max-width: 750px; }
-      #steps .step[data-step="2"] { height: 80vh; }
+      #appendixi-viz .viz-hed { font-size: 1.2rem; }
     }
 
     @media (max-width: 599px) {
-      #sticky { gap: 0.5rem; }
-      .viz-hed { font-size: 1rem; line-height: 1.3; }
-      .viz-dek { font-size: 0.82rem; }
-      .viz-footer { flex-direction: column; align-items: flex-start; gap: 3px; }
-      .viz-footer .credits { align-self: flex-end; }
+      #appendixi-viz .ai-header,
+      #appendixi-viz .ai-footer  { padding-left: 16px; padding-right: 16px; }
+      #appendixi-viz .ai-chart   { padding-left: 16px; padding-right: 16px; }
+      #appendixi-viz .viz-hed    { font-size: 1rem; line-height: 1.3; }
+      #appendixi-viz .viz-dek    { font-size: 0.82rem; }
+      #appendixi-viz .ai-footer  { flex-direction: column; align-items: flex-start; gap: 3px; }
+      #appendixi-viz .ai-footer .credits { align-self: flex-end; }
     }
   </style>
 </head>
 <body>
 
-<div id="scrolly">
-<div id="sticky">
-  <div id="text-container">
-    <p class="viz-text active" id="text-1">
-      <span class="viz-hed">Students comprised the largest category of respondents at over a third of responses</span>
-    </p>
-    <p class="viz-text" id="text-2">
-      <span class="viz-hed">However, students also had the lowest response rate</span>
-      <span class="viz-dek">Overall, the survey results come from a very small subset of constituents: Only 3.8% of the 58,762 survey recipients responded.</span>
-    </p>
+<div id="appendixi-zone">
+<div id="appendixi-viz">
+
+  <div class="ai-header">
+    <div id="text-container">
+      <p class="viz-text active" id="text-1">
+        <span class="viz-hed">Students comprised the largest category of respondents at over a third of responses</span>
+      </p>
+      <p class="viz-text" id="text-2">
+        <span class="viz-hed">However, students also had the lowest response rate</span>
+        <span class="viz-dek">Overall, the survey results come from a very small subset of constituents: Only 3.8% of the 58,762 survey recipients responded.</span>
+      </p>
+    </div>
   </div>
-  <svg id="viz" viewBox="0 0 1200 450" preserveAspectRatio="xMidYMid meet"></svg>
-</div>
 
-<div id="steps">
-  <div class="step" data-step="1"></div>
-  <div class="step" data-step="2"></div>
-</div>
+  <div class="ai-chart">
+    <svg id="viz" viewBox="0 0 1200 450" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
 
-</div><!-- #scrolly -->
+  <div class="ai-footer">
+    <span class="sources">Source: Marketing Cloud Constituent Survey, Senate Review Committee Report</span>
+    <span class="credits">Graphic by Sita Vemuri</span>
+  </div>
 
-<div class="viz-footer">
-  <span class="sources">Source: Marketing Cloud Constituent Survey, Senate Review Committee Report</span>
-  <span class="credits">Graphic by Sita Vemuri</span>
-</div>
+</div><!-- #appendixi-viz -->
+</div><!-- #appendixi-zone -->
 
 <script>
 history.scrollRestoration = 'manual';
@@ -157,11 +168,8 @@ const COLORS = ["#4E79A7", "#F28E2B", "#B07AA1", "#59A14F"];
 const SQ = 26, GAP = 2, CELL = SQ + GAP;
 
 // ── Responsive layout configs ─────────────────────────────────────────────
-// All non-desktop layouts use a 750px-wide viewBox so donut leader labels
-// (CX ± ~174px + ~175px text) fit without clipping (worst case ≈ 724px).
-// Waffle columns preserve the 307px inter-column gap from the desktop design.
-//   Tablet 2×2: 2 cols × 278px + 29px gap = 585px → offset = (750−585)/2 = 82.5 → 82
-//   Phone  1×4: single col, offset = (750−278)/2 = 236; row gap = 48px
+// Desktop: 4-column waffle at 1200×450
+// Tablet (< 1024px): 2×2 waffle at 750×870 — used for all non-desktop sizes
 const LAYOUTS = {
   desktop: {
     vb:   '0 0 1200 450',
@@ -173,18 +181,10 @@ const LAYOUTS = {
     cx: 375, cy: 220,
     wpos: [{x:82,y:155},{x:389,y:155},{x:82,y:563},{x:389,y:563}],
   },
-  phone: {
-    vb:   '0 0 750 1610',
-    cx: 375, cy: 220,
-    wpos: [{x:236,y:120},{x:236,y:516},{x:236,y:912},{x:236,y:1308}],
-  },
 };
 
 function bpName() {
-  const w = window.innerWidth;
-  if (w < 600)  return 'phone';
-  if (w < 1024) return 'tablet';
-  return 'desktop';
+  return window.innerWidth < 1024 ? 'tablet' : 'desktop';
 }
 
 // ── Data ─────────────────────────────────────────────────────────────────
@@ -403,14 +403,15 @@ function initLayout() {
 initLayout();
 
 // ── Scroll driver ─────────────────────────────────────────────────────────
-// Measure step2's absolute page position once; compare only window.scrollY
-// during scroll so layout reflows from other components can't corrupt it.
-const step2El = document.querySelector('#steps .step[data-step="2"]');
+// Measure zone position once at init; compare only window.scrollY during scroll
+// so layout mutations from other scroll-driven components can't corrupt reads.
+const zoneEl = document.getElementById('appendixi-zone');
 let triggerScrollY;
 
 function measureTrigger() {
-  triggerScrollY = step2El.getBoundingClientRect().top + window.scrollY
-                   - window.innerHeight * 0.3;
+  const zoneAbsTop = zoneEl.getBoundingClientRect().top + window.scrollY;
+  const scrollable = zoneEl.offsetHeight - window.innerHeight;
+  triggerScrollY = zoneAbsTop + scrollable * 0.45;
 }
 
 function onScroll() {
