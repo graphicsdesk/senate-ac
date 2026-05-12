@@ -192,7 +192,7 @@
           },
           {
             "type": "text",
-            "value": "<div style=\"max-width: 600px; margin: 20px auto;\"><div style=\"min-height:509px\" id=\"datawrapper-vis-zeZyB\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/zeZyB/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-zeZyB\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/zeZyB/full.png\" alt=\"Students are least familiar with the senate’s role or purpose, according to the 2025 constituent survey (Bar Chart)\" /></noscript></div></div>"
+            "value": "<div style=\"max-width: 600px; margin: 20px auto;\"><iframe title=\"Students are least familiar with the senate’s role or purpose, according to the 2025 constituent survey\" aria-label=\"Bar Chart\" id=\"datawrapper-chart-zeZyB\" src=\"https://datawrapper.dwcdn.net/zeZyB/6/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"509\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script></div>"
           },
           {
             "type": "text",
@@ -228,7 +228,7 @@
           },
           {
             "type": "text",
-            "value": "<div style=\"max-width: 600px; margin: 20px auto;\"><div style=\"min-height:309px\" id=\"datawrapper-vis-hlFhV\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/hlFhV/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-hlFhV\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/hlFhV/full.png\" alt=\"The 2023-24 campus protests were the most discussed ‘crisis’ in recent years (Bar Chart)\" /></noscript></div></div>"
+            "value": "<div style=\"max-width: 600px; margin: 20px auto;\"><iframe title=\"The 2023-24 campus protests were the most discussed ‘crisis’ in recent years\" aria-label=\"Bar Chart\" id=\"datawrapper-chart-hlFhV\" src=\"https://datawrapper.dwcdn.net/hlFhV/10/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"309\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script></div>"
           },
           {
             "type": "text",
@@ -289,13 +289,9 @@
             "value": "“It doesn’t surprise me that this is, again, the strategy that’s being taken. The perception is that student leaders cause problems for the University, and I want to disavow that perception because I think it’s unfair and inaccurate,” Luo said. “It’s insulting to the service work that’s being done by not just the student senators but council leaders and class presidents in general.”"
           },
           {
-            "type": "image",
+            "type": "graphic",
             "value": {
-              "width": "100%",
-              "asset": "../assets/appendixq.svg",
-              "caption": "",
-              "credit": "",
-              "class": "unresponsive"
+              "asset": "appendixq.html"
             }
           },
           {

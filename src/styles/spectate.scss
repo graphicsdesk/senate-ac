@@ -527,10 +527,6 @@ header {
     max-width: 50vw;
   }
 
-  .unresponsive {
-    max-width: 100vw;
-  }
-
  }
  
 
@@ -567,7 +563,7 @@ header {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1280px) {
   .unresponsive {
     display: none;
   }
